@@ -82,11 +82,14 @@
       <div id="age-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="age-title">
         <div class="modal-card">
           <p class="eyebrow">Welcome to SlideFling</p>
-          <h1 id="age-title">How old are you?</h1>
+          <h1 id="age-title">Confirm your age</h1>
           <p>This all-ages game uses simulated test ads and a pretend shop. No real purchases are made.</p>
+          <label class="age-check" for="age-16plus">
+            <input type="checkbox" id="age-16plus" checked />
+            <span>I am 16 or older</span>
+          </label>
           <div class="modal-actions">
-            <button type="button" class="primary-btn" id="age-under">Under 13</button>
-            <button type="button" class="primary-btn alt" id="age-over">13+</button>
+            <button type="button" class="primary-btn" id="age-continue">Continue</button>
           </div>
         </div>
       </div>

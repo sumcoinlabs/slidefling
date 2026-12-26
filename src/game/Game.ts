@@ -33,7 +33,7 @@ type AdKind = "double" | "turbo";
 export class Game {
   readonly debug: {
     getState: () => Record<string, unknown>;
-    setAge: (age: "under13" | "13plus") => void;
+    setAge: (age: "under16" | "16plus") => void;
     addCoins: (amount: number) => void;
     buyPenguin: () => boolean;
     launch: (pull?: number) => void;
@@ -132,8 +132,10 @@ export class Game {
   }
 
   private bindUi(): void {
-    document.getElementById("age-under")?.addEventListener("click", () => this.chooseAge("under13"));
-    document.getElementById("age-over")?.addEventListener("click", () => this.chooseAge("13plus"));
+    document.getElementById("age-continue")?.addEventListener("click", () => {
+      const box = document.getElementById("age-16plus") as HTMLInputElement | null;
+      this.chooseAge(box?.checked ?? true ? "16plus" : "under16");
+    });
     document.getElementById("mute-btn")?.addEventListener("click", () => {
       this.audio.unlock();
       this.save = { ...this.save, mute: !this.save.mute };
@@ -176,7 +178,7 @@ export class Game {
     document.getElementById("buy-coins-l")?.addEventListener("click", () => this.buyShop("coins-l"));
   }
 
-  private chooseAge(age: "under13" | "13plus"): void {
+  private chooseAge(age: "under16" | "16plus"): void {
     this.audio.unlock();
     this.audio.click();
     this.save = { ...this.save, ageGroup: age };

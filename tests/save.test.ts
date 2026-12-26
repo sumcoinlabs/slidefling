@@ -41,7 +41,7 @@ describe("save logic", () => {
       unlockedCourses: [1, 2] as Array<1 | 2 | 3>,
       currentCourse: 2 as const,
       mute: true,
-      ageGroup: "under13" as const,
+      ageGroup: "under16" as const,
       fishTurboLevel: 2,
       removeAds: true,
       starterPackOwned: true,
@@ -78,5 +78,12 @@ describe("save logic", () => {
     expect(save.bestDistance).toBe(96);
     expect(save.bestByCourse[1]).toBe(96);
     expect(save.unlockedCourses).toEqual([1, 2]);
+  });
+
+  it("carries old Under 13 / 13+ answers over to the 16+ checkbox", () => {
+    expect(sanitizeSave({ ageGroup: "under13" }).ageGroup).toBe("under16");
+    expect(sanitizeSave({ ageGroup: "13plus" }).ageGroup).toBe("16plus");
+    expect(sanitizeSave({ ageGroup: "16plus" }).ageGroup).toBe("16plus");
+    expect(sanitizeSave({ ageGroup: "under16" }).ageGroup).toBe("under16");
   });
 });

@@ -77,10 +77,7 @@ export class Hud {
     doubleBtn.textContent = save.removeAds ? "Claim 2x Coins" : "Test Rewarded Ad: 2x Coins";
 
     const note = el("shop-note");
-    note.textContent =
-      save.ageGroup === "under13"
-        ? "Ask a parent before using the shop. All shop buttons are simulated tests. No real money is charged."
-        : "All shop buttons are simulated tests. No real money is charged.";
+    note.textContent = "All shop buttons are simulated tests. No real money is charged.";
   }
 
   updateFlight(distance: number, finishZ: number, speed: number): void {
