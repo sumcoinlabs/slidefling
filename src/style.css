@@ -1,0 +1,374 @@
+:root {
+  color-scheme: dark;
+  --ice: #e8f7ff;
+  --deep: #082433;
+  --panel: rgba(7, 28, 40, 0.78);
+  --line: rgba(186, 230, 245, 0.28);
+  --accent: #ff8a3d;
+  --accent-2: #3ec6e0;
+  --coin: #ffd24a;
+  --good: #7dffb3;
+  --danger: #ff6b7a;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  font-family: "Trebuchet MS", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  background: #0b3a4a;
+  color: var(--ice);
+  position: fixed;
+  inset: 0;
+}
+
+#app,
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#game-canvas {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  padding: calc(10px + var(--safe-top)) calc(10px + var(--safe-right)) calc(10px + var(--safe-bottom))
+    calc(10px + var(--safe-left));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hud button,
+.modal button,
+.shop button {
+  pointer-events: auto;
+}
+
+.top-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.stat-chip,
+.course-chip,
+.icon-btn,
+.upgrade-btn,
+.ad-btn,
+.turbo-btn,
+.primary-btn,
+.shop-item {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ice);
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+}
+
+.stat-chip,
+.course-chip {
+  padding: 8px 10px;
+  min-width: 72px;
+}
+
+.chip-label,
+.course-chip span:last-child,
+.upgrade-level,
+.speedo-label {
+  display: block;
+  font-size: 11px;
+  opacity: 0.78;
+}
+
+.course-chip {
+  flex: 1;
+  text-align: center;
+}
+
+.course-chip span:first-child {
+  display: block;
+  font-weight: 700;
+}
+
+.icon-btn {
+  pointer-events: auto;
+  padding: 0 12px;
+  font-weight: 700;
+}
+
+.speedo {
+  align-self: flex-start;
+  width: min(180px, 46vw);
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.speedo-value {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.speedo-value small {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.speedo-track,
+.progress-track {
+  margin-top: 6px;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.speedo-fill,
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #3ec6e0, #ffd24a, #ff8a3d);
+}
+
+.progress-wrap {
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.hint {
+  margin-top: auto;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hint {
+  margin: auto 0 0;
+  text-align: center;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.flight-controls {
+  display: flex;
+  justify-content: center;
+}
+
+.turbo-btn {
+  pointer-events: auto;
+  padding: 10px 18px;
+  font-weight: 800;
+  background: linear-gradient(180deg, #2f8ea8, #1b5d73);
+}
+
+.turbo-btn:disabled {
+  opacity: 0.45;
+}
+
+.upgrade-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.upgrade-btn {
+  pointer-events: auto;
+  padding: 10px 8px;
+  text-align: left;
+  min-height: 64px;
+}
+
+.upgrade-btn.penguin {
+  border-color: rgba(255, 138, 61, 0.55);
+}
+
+.upgrade-name {
+  display: block;
+  font-weight: 800;
+}
+
+.upgrade-cost {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--coin);
+  font-weight: 800;
+}
+
+.upgrade-cost::before {
+  content: "● ";
+}
+
+.ad-row {
+  display: flex;
+  justify-content: center;
+}
+
+.ad-btn {
+  pointer-events: auto;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffe7a3;
+}
+
+.modal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(4, 16, 24, 0.62);
+  padding: calc(16px + var(--safe-top)) calc(16px + var(--safe-right)) calc(16px + var(--safe-bottom))
+    calc(16px + var(--safe-left));
+  z-index: 5;
+}
+
+.modal-card {
+  width: min(420px, 100%);
+  background: #0d3142;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 22px 18px;
+  text-align: center;
+}
+
+.modal-card h1,
+.modal-card h2 {
+  margin: 6px 0 10px;
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: #9ad7ea;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.modal-actions.stacked {
+  flex-direction: column;
+}
+
+.primary-btn {
+  padding: 12px 16px;
+  font-weight: 800;
+  background: linear-gradient(180deg, #ff9a52, #e56d22);
+  color: #2a1408;
+  border: 0;
+}
+
+.primary-btn.alt {
+  background: linear-gradient(180deg, #4fd0ea, #2a8eaa);
+  color: #06202a;
+}
+
+.ad-stage {
+  margin: 14px 0;
+  padding: 18px;
+  border-radius: 14px;
+  background: #08202c;
+  font-weight: 800;
+}
+
+.shop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(360px, 100%);
+  height: 100%;
+  background: #0b2b3a;
+  border-left: 1px solid var(--line);
+  padding: calc(16px + var(--safe-top)) calc(14px + var(--safe-right)) calc(16px + var(--safe-bottom)) 14px;
+  z-index: 6;
+  overflow: auto;
+  pointer-events: auto;
+}
+
+.shop-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.shop-note {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.shop-item {
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  margin-bottom: 8px;
+}
+
+.shop-item strong,
+.shop-item span {
+  display: block;
+}
+
+.shop-item span {
+  margin-top: 4px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+@media (max-width: 720px) {
+  .top-bar {
+    flex-wrap: wrap;
+  }
+
+  .course-chip {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .upgrade-btn {
+    min-height: 58px;
+    padding: 8px 6px;
+  }
+
+  .speedo-value {
+    font-size: 24px;
+  }
+}
